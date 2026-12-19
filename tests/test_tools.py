@@ -50,8 +50,8 @@ async def test_search_keyless_hits_public_endpoint():
         return httpx.Response(
             200,
             json={"query": "q", "results": [
-                {"title": "A", "url": "https://a", "description": "da"},
-                {"title": "B", "url": "https://b", "description": "db"},
+                {"title": "A", "url": "https://a", "snippet": "sa"},
+                {"title": "B", "url": "https://b", "snippet": "sb"},
             ]},
         )
 
@@ -59,6 +59,8 @@ async def test_search_keyless_hits_public_endpoint():
     data = await client.search("q")
     assert len(data["results"]) == 2
     assert data["results"][0]["title"] == "A"
+    assert data["results"][0]["snippet"] == "sa"
+    assert "description" not in data["results"][0]
 
 
 async def test_search_keyed_hits_auth_endpoint():
