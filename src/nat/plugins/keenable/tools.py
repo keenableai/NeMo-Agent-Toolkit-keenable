@@ -97,7 +97,7 @@ def clean_objective(objective: str | None) -> str | None:
 
 _SEARCH_DESCRIPTION = (
     "Search the web with Keenable for up-to-date information. Returns ranked results "
-    "(title, url, description, and publication/index dates). Supports filtering by site "
+    "(title, url, snippet, and publication/index dates). Supports filtering by site "
     "and date, and an optional objective that states what the search is for. "
     "Keenable ranks results by query and objective together, but retrieval reads only "
     "the query, so put the key search terms in query. Keyless by default."
